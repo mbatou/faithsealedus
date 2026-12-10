@@ -5,12 +5,14 @@ import { useLanguage } from '@/context/LanguageContext';
 import type { Language } from '@/lib/dictionary';
 
 const navItems: { id: string; key: keyof ReturnType<typeof useLanguage>['t']['nav'] }[] = [
+  { id: 'note', key: 'note' },
+  { id: 'album', key: 'album' },
   { id: 'story', key: 'story' },
   { id: 'week', key: 'week' },
   { id: 'gallery', key: 'gallery' },
   { id: 'witnesses', key: 'witnesses' },
-  { id: 'prayers', key: 'prayers' },
   { id: 'photos', key: 'photos' },
+  { id: 'prayers', key: 'prayers' },
   { id: 'rsvp', key: 'rsvp' },
 ];
 

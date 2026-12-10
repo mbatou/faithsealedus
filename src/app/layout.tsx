@@ -19,14 +19,12 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  // Kept location-neutral: link previews (WhatsApp, etc.) are fetched by the
-  // app's servers, not the guest, so they can't follow the Ghana edition.
-  title: 'Augusta & Georges — December 2026',
+  title: 'Augusta & Georges — Thank you',
   description:
-    'Augusta & Georges are getting married. Two homelands, one union — December 2026.',
+    'Thank you for celebrating with us in Accra and Dakar. Our week in pictures, your photos and every blessing you left us.',
   openGraph: {
-    title: 'Augusta & Georges are getting married',
-    description: 'Two homelands, one union — December 2026.',
+    title: 'Thank you · Merci — Augusta & Georges',
+    description: 'Our week in pictures, your photos and every blessing. Accra · Dakar, December 2026.',
     type: 'website',
   },
 };

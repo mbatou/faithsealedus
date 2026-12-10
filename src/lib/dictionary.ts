@@ -50,6 +50,8 @@ export interface Dictionary {
     travel: string;
     rsvp: string;
     photos: string;
+    note: string;
+    album: string;
     langLabel: string;
   };
   hero: {
@@ -327,6 +329,31 @@ export interface Dictionary {
     firstInvite: string;
   };
   country: { ghana: string; senegal: string };
+  thanks: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    noteKicker: string;
+    greeting: string;
+    paragraphs: string[];
+    closing: string;
+    signature: string;
+    albumKicker: string;
+    albumTitle: string;
+    albumIntro: string;
+    credit: string; // {name}
+    seeAll: string; // {n}
+    chapters: Record<'signing' | 'traditional' | 'us', { when: string; title: string; blurb: string }>;
+    guestsKicker: string;
+    guestsTitle: string;
+    guestsIntro: string;
+    blessingsKicker: string;
+    blessingsTitle: string;
+    blessingsIntro: string;
+    back: string;
+    more: string;
+    guestAlbum: string;
+  };
   ourWeek: { kicker: string; title: string; intro: string };
   adminPhotos: {
     link: string;
@@ -415,7 +442,9 @@ export const dictionaries: Record<Language, Dictionary> = {
       prayers: 'Prayers',
       travel: 'Travel & Stay',
       rsvp: 'RSVP',
-      photos: 'Album',
+      photos: 'Your photos',
+      note: 'Thank you',
+      album: 'The album',
       langLabel: 'Language',
     },
     hero: {
@@ -836,6 +865,51 @@ export const dictionaries: Record<Language, Dictionary> = {
       count: '{n} photos shared',
       firstInvite: 'Share the very first moment of our week.',
     },
+    thanks: {
+      eyebrow: 'Accra · Dakar · December 2026',
+      title: 'Thank you',
+      sub: 'From the bottom of our hearts',
+      noteKicker: 'A word from us',
+      greeting: 'Dear family, dear friends,',
+      paragraphs: [
+        'Two homelands, one week, and more love than we knew how to hold. Thank you.',
+        'Thank you for travelling, for crossing town, for staying up late with us. Thank you for the songs and the dancing, the gifts and the embraces. Thank you to everyone who stood beside us in Accra and in Dakar, and to all who prayed for us from far away. Each one of you made those days what they were.',
+        'We have gathered everything here: our photographer’s pictures, the photos you shared and every blessing you left us, so that this week can stay with all of us. Take your time, find yourself in them, and keep the ones you love.',
+      ],
+      closing: 'With all our love and gratitude,',
+      signature: 'Augusta & Georges',
+      albumKicker: 'The album',
+      albumTitle: 'Our week, in pictures',
+      albumIntro: 'Tap any photo to see it large and save it to your phone.',
+      credit: 'Photos by {name}',
+      seeAll: 'See all {n} photos',
+      chapters: {
+        signing: {
+          when: '1 December · Accra',
+          title: 'The Signing',
+          blurb: 'A quiet room, two pens and a promise made official, surrounded by the people who stood with us.',
+        },
+        traditional: {
+          when: '2 December · Accra',
+          title: 'The Traditional Wedding',
+          blurb: 'Kente, green and gold, two families becoming one, and a day of songs, gifts and dancing we will never forget.',
+        },
+        us: {
+          when: 'Between the celebrations',
+          title: 'Just us',
+          blurb: 'A few quiet moments of our own, between one celebration and the next.',
+        },
+      },
+      guestsKicker: 'Through your eyes',
+      guestsTitle: 'Your photos',
+      guestsIntro: 'Every moment you captured and shared, the dinner in Dakar included. You can still add yours.',
+      blessingsKicker: 'Your blessings',
+      blessingsTitle: 'Words we will keep',
+      blessingsIntro: 'Every prayer and wish you left for us. We have read them all, and we will keep reading them.',
+      back: 'Back to the thank-you page',
+      more: 'More from our week',
+      guestAlbum: 'Your photos',
+    },
     country: { ghana: 'Ghana', senegal: 'Senegal' },
     ourWeek: {
       kicker: 'Our week',
@@ -874,7 +948,9 @@ export const dictionaries: Record<Language, Dictionary> = {
       prayers: 'Prières',
       travel: 'Voyage & hébergement',
       rsvp: 'Confirmer',
-      photos: 'Album',
+      photos: 'Vos photos',
+      note: 'Merci',
+      album: 'L’album',
       langLabel: 'Langue',
     },
     hero: {
@@ -1295,6 +1371,51 @@ export const dictionaries: Record<Language, Dictionary> = {
       live: 'En direct',
       count: '{n} photos partagées',
       firstInvite: 'Partagez le tout premier moment de notre semaine.',
+    },
+    thanks: {
+      eyebrow: 'Accra · Dakar · décembre 2026',
+      title: 'Merci',
+      sub: 'Du fond du cœur',
+      noteKicker: 'Un mot de nous',
+      greeting: 'Chère famille, chers amis,',
+      paragraphs: [
+        'Deux terres, une semaine, et plus d’amour que nous ne savions en contenir. Merci.',
+        'Merci d’avoir voyagé, traversé la ville, veillé tard avec nous. Merci pour les chants et les danses, les cadeaux et les embrassades. Merci à celles et ceux qui se sont tenus à nos côtés à Accra et à Dakar, et à tous ceux qui ont prié pour nous de loin. Chacun de vous a fait de ces jours ce qu’ils ont été.',
+        'Nous avons tout réuni ici : les images de notre photographe, les photos que vous avez partagées et chacune des bénédictions que vous nous avez laissées, pour que cette semaine reste avec nous tous. Prenez votre temps, retrouvez-vous dans ces images et gardez celles que vous aimez.',
+      ],
+      closing: 'Avec tout notre amour et notre gratitude,',
+      signature: 'Augusta & Georges',
+      albumKicker: 'L’album',
+      albumTitle: 'Notre semaine en images',
+      albumIntro: 'Touchez une photo pour l’agrandir et l’enregistrer sur votre téléphone.',
+      credit: 'Photos : {name}',
+      seeAll: 'Voir les {n} photos',
+      chapters: {
+        signing: {
+          when: '1er décembre · Accra',
+          title: 'La signature',
+          blurb: 'Une pièce calme, deux stylos et une promesse rendue officielle, entourés de celles et ceux qui se tenaient à nos côtés.',
+        },
+        traditional: {
+          when: '2 décembre · Accra',
+          title: 'Le mariage traditionnel',
+          blurb: 'Le kente, le vert et l’or, deux familles qui deviennent une, et une journée de chants, de cadeaux et de danses que nous n’oublierons jamais.',
+        },
+        us: {
+          when: 'Entre deux célébrations',
+          title: 'Rien que nous',
+          blurb: 'Quelques moments rien qu’à nous, entre une célébration et la suivante.',
+        },
+      },
+      guestsKicker: 'À travers vos yeux',
+      guestsTitle: 'Vos photos',
+      guestsIntro: 'Chaque moment que vous avez saisi et partagé, le dîner de Dakar compris. Vous pouvez encore ajouter les vôtres.',
+      blessingsKicker: 'Vos bénédictions',
+      blessingsTitle: 'Des mots que nous garderons',
+      blessingsIntro: 'Chaque prière et chaque vœu que vous nous avez laissés. Nous les avons tous lus, et nous les relirons encore.',
+      back: 'Retour à la page de remerciements',
+      more: 'Encore de notre semaine',
+      guestAlbum: 'Vos photos',
     },
     country: { ghana: 'Ghana', senegal: 'Sénégal' },
     ourWeek: {

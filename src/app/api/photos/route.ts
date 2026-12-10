@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSql } from '@/lib/db';
-import { clientCountry } from '@/lib/geo';
 import {
   ensurePhotoSchema,
-  regionFromCountryHeader,
   toGalleryPhoto,
   type PhotoRow,
 } from '@/lib/photos';
@@ -22,7 +20,6 @@ const UUID_RE = /^[0-9a-f-]{36}$/i;
  *  - `?since=<iso>`       → everything changed since then (new, hidden,
  *    re-tagged), for the 30-second poll. Non-published rows come back as
  *    `removed` ids so hidden photos vanish from open galleries.
- * Visitors located in Ghana only ever get Ghana photos.
  */
 export async function GET(request: Request) {
   const headers = { 'Cache-Control': 'private, no-store' };
@@ -30,11 +27,10 @@ export async function GET(request: Request) {
   if (!sql) return NextResponse.json({ photos: [], nextCursor: null, serverTime: null }, { headers });
 
   const url = new URL(request.url);
-  const ghOnly = regionFromCountryHeader(clientCountry(request)) === 'gh';
   const qCountry = url.searchParams.get('country');
   const qEvent = url.searchParams.get('event');
-  const countryFilter = ghOnly ? 'ghana' : isCountry(qCountry) ? qCountry : null;
-  const eventFilter = isEvent(qEvent) && !(ghOnly && qEvent === 'dakar') ? qEvent : null;
+  const countryFilter = isCountry(qCountry) ? qCountry : null;
+  const eventFilter = isEvent(qEvent) ? qEvent : null;
 
   try {
     await ensurePhotoSchema(sql);

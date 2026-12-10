@@ -49,7 +49,7 @@ function Starfield() {
   );
 }
 
-export function Prayers() {
+export function Prayers({ heading }: { heading?: { kicker: string; title: string; intro: string } } = {}) {
   const { t } = useLanguage();
   const p = t.prayers;
   const reduce = useReducedMotion();
@@ -119,7 +119,7 @@ export function Prayers() {
     }
   }
 
-  const cloud = prayers.slice(0, 60);
+  const cloud = prayers.slice(0, 150);
 
   return (
     <section id="prayers" className="section-pad relative overflow-hidden bg-noir">
@@ -131,7 +131,11 @@ export function Prayers() {
       />
 
       <div className="container-page relative">
-        <SectionHeading kicker={p.kicker} title={p.title} intro={p.intro} />
+        <SectionHeading
+          kicker={heading?.kicker ?? p.kicker}
+          title={heading?.title ?? p.title}
+          intro={heading?.intro ?? p.intro}
+        />
 
         {/* The cloud */}
         <div className="mt-14 min-h-[120px]">

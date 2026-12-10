@@ -1,10 +1,7 @@
-import { HomePage } from '@/components/HomePage';
+import { redirect } from 'next/navigation';
 
-// The Accra-only edition of the home page, served at "/" to visitors located
-// in Ghana (see src/middleware.ts). The Senegal celebration is left out.
-// 10 minutes, so the 1 December home-page switch lands promptly.
-export const revalidate = 600;
-
+// The Accra-only edition is retired: after the wedding everyone sees the whole
+// week. Old links land on the home page.
 export default function AccraHome() {
-  return <HomePage region="gh" />;
+  redirect('/');
 }

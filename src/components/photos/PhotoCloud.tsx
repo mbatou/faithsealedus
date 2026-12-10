@@ -37,7 +37,13 @@ function newestFirst(list: GalleryPhoto[]) {
  * photos; new arrivals drift in with a soft gold glow, hidden ones leave.
  * Visitors in Ghana only get Ghana photos (the feed filters by location).
  */
-export function PhotoCloud({ lead = false }: { lead?: boolean }) {
+export function PhotoCloud({
+  lead = false,
+  heading,
+}: {
+  lead?: boolean;
+  heading?: { kicker: string; title: string; intro: string };
+}) {
   const { t } = useLanguage();
   const g = t.photos;
   const reduce = useReducedMotion();
@@ -117,7 +123,11 @@ export function PhotoCloud({ lead = false }: { lead?: boolean }) {
       />
 
       <div className="container-page relative">
-        <SectionHeading kicker={g.liveKicker} title={g.title} intro={g.intro} />
+        <SectionHeading
+          kicker={heading?.kicker ?? g.liveKicker}
+          title={heading?.title ?? g.title}
+          intro={heading?.intro ?? g.intro}
+        />
 
         {/* Live indicator */}
         <p className="mt-8 flex items-center justify-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold/80">

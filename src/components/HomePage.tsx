@@ -12,7 +12,11 @@ import { Countdown } from '@/components/Countdown';
 import { Footer } from '@/components/Footer';
 import { Marquee } from '@/components/Marquee';
 import { PhotoCloud } from '@/components/photos/PhotoCloud';
-import { OurWeekRecap } from '@/components/OurWeekRecap';
+import { ThankYouHero } from '@/components/thanks/ThankYouHero';
+import { ThankYouNote } from '@/components/thanks/ThankYouNote';
+import { AlbumChapters } from '@/components/thanks/AlbumChapters';
+import { GuestPhotos, Blessings } from '@/components/thanks/Keepsakes';
+import { COVER, albumPhoto } from '@/lib/album';
 import { RegionProvider } from '@/context/RegionContext';
 import { photoNow } from '@/lib/photos';
 import { phaseFor } from '@/lib/photo-rules';
@@ -24,10 +28,12 @@ const MARQUEE: Record<Region, string[]> = {
   gh: ['Augusta & Georges', 'Accra · 2 XII', 'MMXXVI', 'Two homelands, one union'],
 };
 
+const THANKS_MARQUEE = ['Augusta & Georges', 'Accra · 1 XII', 'Accra · 2 XII', 'Dakar · 5 XII', 'MMXXVI', 'Thank you · Merci'];
+
 const NAV: Record<ReturnType<typeof phaseFor>, string[] | undefined> = {
   before: undefined, // everything
   live: ['photos', 'week', 'story', 'gallery', 'witnesses', 'prayers'],
-  after: ['photos', 'week', 'gallery', 'prayers'],
+  after: ['note', 'album', 'photos', 'prayers'],
 };
 
 /**
@@ -35,7 +41,8 @@ const NAV: Record<ReturnType<typeof phaseFor>, string[] | undefined> = {
  * revalidates every 10 minutes, so no deploy is needed):
  *  - before 1 Dec: the invitation, with the live photo cloud near the end;
  *  - 1–6 Dec: the live photo cloud leads, the practical week follows;
- *  - from 7 Dec: the album leads, the week shrinks to a short recap.
+ *  - from 7 Dec: the thank-you page — the couple's note, the photographer's
+ *    album in chapters, the guests' photos and every blessing.
  */
 export function HomePage({ region }: { region: Region }) {
   const images = getGalleryImages();
@@ -74,11 +81,12 @@ export function HomePage({ region }: { region: Region }) {
         )}
         {phase === 'after' && (
           <>
-            <PhotoCloud lead />
-            <Marquee items={MARQUEE[region]} />
-            <OurWeekRecap />
-            <Gallery images={images} />
-            <Prayers />
+            <ThankYouHero cover={albumPhoto(COVER.chapter, COVER.file)!} />
+            <Marquee items={THANKS_MARQUEE} />
+            <ThankYouNote />
+            <AlbumChapters />
+            <GuestPhotos />
+            <Blessings />
           </>
         )}
       </main>

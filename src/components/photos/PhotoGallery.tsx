@@ -310,7 +310,8 @@ export function Lightbox({
   onClose,
   onNearEnd,
 }: {
-  photos: GalleryPhoto[];
+  /** `line`/`file` override the frame line and the keepsake source (photographer's album). */
+  photos: (GalleryPhoto & { line?: string; file?: string })[];
   index: number;
   onIndex: (i: number) => void;
   onClose: () => void;
@@ -355,14 +356,14 @@ export function Lightbox({
 
   // The framed keepsake for the photo on screen, prepared ahead of the tap so
   // the phone's share sheet opens instantly (it needs the tap's "gesture").
-  const line = frameLine(p.country, p.event);
+  const line = p.line ?? frameLine(p.country, p.event);
   const by = fill(g.by, { name: p.name });
   const [keepsake, setKeepsake] = useState<{ id: string; blob: Blob } | null>(null);
   const [saving, setSaving] = useState(false);
   const pending = useRef<Promise<Blob> | null>(null);
   useEffect(() => {
     let alive = true;
-    const job = fetch(`/api/photos/${p.id}/file`)
+    const job = fetch(p.file ?? `/api/photos/${p.id}/file`)
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('fetch_failed'))))
       .then((b) => renderKeepsake(b, { line, by }));
     pending.current = job;
@@ -370,10 +371,10 @@ export function Lightbox({
     return () => {
       alive = false;
     };
-  }, [p.id, line, by]);
+  }, [p.id, p.file, line, by]);
 
   async function download() {
-    const name = `augusta-georges-${p.id.slice(0, 8)}.jpg`;
+    const name = `augusta-georges-${p.file ? p.id : p.id.slice(0, 8)}.jpg`;
     if (keepsake?.id === p.id) return saveKeepsake(keepsake.blob, name);
     setSaving(true);
     try {
