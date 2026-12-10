@@ -881,7 +881,7 @@ export const dictionaries: Record<Language, Dictionary> = {
       albumKicker: 'The album',
       albumTitle: 'Our week, in pictures',
       albumIntro: 'Tap any photo to see it large and save it to your phone.',
-      credit: 'Photos by {name}',
+      credit: 'Photos by {name} and team',
       seeAll: 'See all {n} photos',
       chapters: {
         signing: {
@@ -1388,7 +1388,7 @@ export const dictionaries: Record<Language, Dictionary> = {
       albumKicker: 'L’album',
       albumTitle: 'Notre semaine en images',
       albumIntro: 'Touchez une photo pour l’agrandir et l’enregistrer sur votre téléphone.',
-      credit: 'Photos : {name}',
+      credit: 'Photos : {name} et son équipe',
       seeAll: 'Voir les {n} photos',
       chapters: {
         signing: {

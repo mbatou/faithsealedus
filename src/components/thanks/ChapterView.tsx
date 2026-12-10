@@ -6,7 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { Lightbox } from '@/components/photos/PhotoGallery';
 import { MarkDivider } from '@/components/Mark';
-import { CHAPTER_IDS, PHOTOGRAPHER, chapterPhotos, type ChapterId } from '@/lib/album';
+import { CHAPTER_IDS, PHOTOGRAPHER, PHOTOGRAPHER_URL, chapterPhotos, type ChapterId } from '@/lib/album';
 
 function fill(s: string, vars: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
@@ -34,7 +34,14 @@ export function ChapterView({ id }: { id: ChapterId }) {
         <MarkDivider className="mt-6" />
         <p className="mx-auto mt-6 max-w-xl font-light leading-relaxed text-ivory-dim">{c.blurb}</p>
         <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold/80">
-          {photos.length} · {fill(h.credit, { name: PHOTOGRAPHER })}
+          {photos.length} · <a
+            href={PHOTOGRAPHER_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="underline-offset-4 transition hover:text-gold hover:underline"
+          >
+            {fill(h.credit, { name: PHOTOGRAPHER })}
+          </a>
         </p>
       </section>
 

@@ -9,6 +9,7 @@ import { Lightbox } from '@/components/photos/PhotoGallery';
 import {
   CHAPTER_IDS,
   PHOTOGRAPHER,
+  PHOTOGRAPHER_URL,
   chapterPhotos,
   chapterPicks,
   type AlbumPhoto,
@@ -130,7 +131,14 @@ export function AlbumChapters() {
       <div className="container-page">
         <SectionHeading kicker={h.albumKicker} title={h.albumTitle} intro={h.albumIntro} />
         <p className="mt-4 text-center text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-ivory-dim">
-          {fill(h.credit, { name: PHOTOGRAPHER })}
+          <a
+            href={PHOTOGRAPHER_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="underline-offset-4 transition hover:text-gold hover:underline"
+          >
+            {fill(h.credit, { name: PHOTOGRAPHER })}
+          </a>
         </p>
         <div className="mt-20 space-y-28 sm:space-y-36">
           {CHAPTER_IDS.map((id, i) => (

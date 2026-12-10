@@ -8,7 +8,8 @@ import type { GalleryPhoto, PhotoCountry, PhotoEvent } from './photo-rules';
 export const CHAPTER_IDS = ['signing', 'traditional', 'us'] as const;
 export type ChapterId = (typeof CHAPTER_IDS)[number];
 
-export const PHOTOGRAPHER = 'Oluwaseun Ijaola';
+export const PHOTOGRAPHER = 'Skykid Photography';
+export const PHOTOGRAPHER_URL = 'https://www.instagram.com/skykid.photography/';
 
 /** Where the files are served from: a Blob store URL, or the site's own /album. */
 export const ALBUM_BASE = (process.env.NEXT_PUBLIC_ALBUM_BASE ?? '/album').replace(/\/$/, '');
