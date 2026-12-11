@@ -8,6 +8,7 @@ import { CHAPTER_IDS, isChapter } from '@/lib/album';
 const TITLES: Record<string, string> = {
   signing: 'The Signing',
   traditional: 'The Traditional Wedding',
+  senegal: 'The day in Dakar',
   us: 'Just us',
 };
 

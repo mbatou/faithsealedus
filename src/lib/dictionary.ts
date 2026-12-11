@@ -343,7 +343,8 @@ export interface Dictionary {
     albumIntro: string;
     credit: string; // {name}
     seeAll: string; // {n}
-    chapters: Record<'signing' | 'traditional' | 'us', { when: string; title: string; blurb: string }>;
+    chapters: Record<'signing' | 'traditional' | 'senegal' | 'us', { when: string; title: string; blurb: string }>;
+    parts: Record<'quran' | 'religious' | 'dinner', { when: string; title: string }>;
     guestsKicker: string;
     guestsTitle: string;
     guestsIntro: string;
@@ -894,15 +895,25 @@ export const dictionaries: Record<Language, Dictionary> = {
           title: 'The Traditional Wedding',
           blurb: 'Kente, green and gold, two families becoming one, and a day of songs, gifts and dancing we will never forget.',
         },
+        senegal: {
+          when: '5 December · Dakar',
+          title: 'The day in Dakar',
+          blurb: 'From the Quran recital in the morning to the religious wedding and the dinner at night: one long day of faith, family and joy.',
+        },
         us: {
           when: 'Between the celebrations',
           title: 'Just us',
           blurb: 'A few quiet moments of our own, between one celebration and the next.',
         },
       },
+      parts: {
+        quran: { when: 'Morning', title: 'The Quran recital' },
+        religious: { when: 'Afternoon', title: 'The religious wedding' },
+        dinner: { when: 'Evening', title: 'The dinner' },
+      },
       guestsKicker: 'Through your eyes',
       guestsTitle: 'Your photos',
-      guestsIntro: 'Every moment you captured and shared, the dinner in Dakar included. You can still add yours.',
+      guestsIntro: 'Every moment you captured and shared, in Accra and in Dakar. You can still add yours.',
       blessingsKicker: 'Your blessings',
       blessingsTitle: 'Words we will keep',
       blessingsIntro: 'Every prayer and wish you left for us. We have read them all, and we will keep reading them.',
@@ -1401,15 +1412,25 @@ export const dictionaries: Record<Language, Dictionary> = {
           title: 'Le mariage traditionnel',
           blurb: 'Le kente, le vert et l’or, deux familles qui deviennent une, et une journée de chants, de cadeaux et de danses que nous n’oublierons jamais.',
         },
+        senegal: {
+          when: '5 décembre · Dakar',
+          title: 'La journée à Dakar',
+          blurb: 'De la lecture du Coran au matin au mariage religieux, jusqu’au dîner le soir : une longue journée de foi, de famille et de joie.',
+        },
         us: {
           when: 'Entre deux célébrations',
           title: 'Rien que nous',
           blurb: 'Quelques moments rien qu’à nous, entre une célébration et la suivante.',
         },
       },
+      parts: {
+        quran: { when: 'Le matin', title: 'La lecture du Coran' },
+        religious: { when: 'L’après-midi', title: 'Le mariage religieux' },
+        dinner: { when: 'Le soir', title: 'Le dîner' },
+      },
       guestsKicker: 'À travers vos yeux',
       guestsTitle: 'Vos photos',
-      guestsIntro: 'Chaque moment que vous avez saisi et partagé, le dîner de Dakar compris. Vous pouvez encore ajouter les vôtres.',
+      guestsIntro: 'Chaque moment que vous avez saisi et partagé, à Accra comme à Dakar. Vous pouvez encore ajouter les vôtres.',
       blessingsKicker: 'Vos bénédictions',
       blessingsTitle: 'Des mots que nous garderons',
       blessingsIntro: 'Chaque prière et chaque vœu que vous nous avez laissés. Nous les avons tous lus, et nous les relirons encore.',

@@ -5,7 +5,7 @@
 import manifest from './album-manifest.json';
 import type { GalleryPhoto, PhotoCountry, PhotoEvent } from './photo-rules';
 
-export const CHAPTER_IDS = ['signing', 'traditional', 'us'] as const;
+export const CHAPTER_IDS = ['signing', 'traditional', 'senegal', 'us'] as const;
 export type ChapterId = (typeof CHAPTER_IDS)[number];
 
 export const PHOTOGRAPHER = 'Skykid Photography';
@@ -21,6 +21,8 @@ interface ChapterMeta {
   event: PhotoEvent;
   /** Highlights for the home page, the first one leading. */
   picks: string[];
+  /** Moments within the chapter: each starts at this file (in taking order). */
+  parts?: { id: 'quran' | 'religious' | 'dinner'; from: string }[];
 }
 
 export const CHAPTERS: Record<ChapterId, ChapterMeta> = {
@@ -35,6 +37,17 @@ export const CHAPTERS: Record<ChapterId, ChapterMeta> = {
     country: 'ghana',
     event: 'traditional',
     picks: ['8w4a2601', '8w4a1806', '8w4a2053', '8w4a2551', '8w4a2887', '8w4a2420'],
+  },
+  senegal: {
+    line: 'Dakar · 5 · XII · MMXXVI',
+    country: 'senegal',
+    event: 'dakar',
+    picks: ['skyl8060', 'skyl7658', 'skyl7488', 'skyl7724', 'skyl8024'],
+    parts: [
+      { id: 'quran', from: 'skyl7482' },
+      { id: 'religious', from: 'skyl7581' },
+      { id: 'dinner', from: 'skyl7846' },
+    ],
   },
   us: {
     line: 'XII · MMXXVI',
@@ -88,4 +101,17 @@ export function chapterPicks(chapter: ChapterId): AlbumPhoto[] {
 
 export function albumPhoto(chapter: ChapterId, file: string): AlbumPhoto | undefined {
   return chapterPhotos(chapter).find((p) => p.id === `${chapter}-${file}`);
+}
+
+/** A chapter's photos split into its moments (one unnamed part if it has none). */
+export function chapterParts(chapter: ChapterId): { id: string | null; start: number; photos: AlbumPhoto[] }[] {
+  const all = chapterPhotos(chapter);
+  const parts = CHAPTERS[chapter].parts;
+  if (!parts) return [{ id: null, start: 0, photos: all }];
+  const starts = parts.map((pt) => all.findIndex((p) => p.id === `${chapter}-${pt.from}`));
+  return parts.map((pt, i) => ({
+    id: pt.id,
+    start: starts[i],
+    photos: all.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : all.length),
+  }));
 }
